@@ -8,7 +8,7 @@
 </div>
 {{- end -}}
 
-{{- range (where .Site.RegularPages "Type" "in" site.Params.mainSections) -}}
+{{- range (where .Site.RegularPages "Type" "in" site.MainSections) -}}
 <div class="article">
 	<span class="date">{{ .Date.Format "2006-01-02" }}</span>
 	<a href="{{ .RelPermalink }}">{{- .Title -}}</a>

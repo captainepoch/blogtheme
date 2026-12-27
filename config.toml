@@ -1,24 +1,25 @@
 # Basic configuration
-baseurl = "https://domain.tld"
+baseURL = "https://domain.tld"
 title = "TITLE"
-languageCode = "en"
-defaultContentLanguage = "en-us"
-enableInlineShortcodes = true
-footnoteReturnLinkContents = "^"
+locale = "en-GB"
+defaultContentLanguage = "en"
 
 # Theme to use
 theme = "blogtheme"
 
+# robots.txt
+enableRobotsTXT = false
+
 # Copyright
-copyright = "© 2014-present. Author Surname. All rights reserved."
+copyright = "© 2014-present. Name. All rights reserved."
 
 # Blog params
 [params]
   referrer = "always"
   dateFmt  = "January 2, 2006"
-  author = "Author Surname"
+  author = "Author"
   description = """
-  Long descrption
+  Long description
   """
   keywords = "key1, key2, key3"
   favicon = "/img/favicon.ico"
@@ -39,70 +40,57 @@ copyright = "© 2014-present. Author Surname. All rights reserved."
   page = "/:slug"
 
 # Menu
-[menu]
-  [[menu.header]]
+[menus]
+  [[menus.header]]
     url = "https://github.com/placeholder"
     name = "Git"
     weight = 1
-  [[menu.header]]
+  [[menus.header]]
     url = "/misc"
     name = "Misc"
     weight = 2
-  [[menu.header]]
+  [[menus.header]]
     url = "/contact"
     name = "Contact"
     weight = 3
-  [[menu.header]]
+  [[menus.header]]
     url = "/index.xml"
     name = "RSS"
     weight = 4
+  [[menus.header]]
+    url = "/support"
+    name = "Support"
+    weight = 5
 
-  [[menu.footer]]
+  [[menus.footer]]
     url = "/license"
     name = "License"
     weight = 1
-  [[menu.footer]]
+  [[menus.footer]]
     url = "/privacy-policy"
     name = "Privacy Policy"
     weight = 2
 
 # Output formats
-[outputFormats]
-  [outputFormats.RSS]
-    mediatype = "application/rss"
-    baseName = "index"
+[outputFormats.RSS]
+mediatype = "application/rss+xml"
+baseName = "index"
 
 # Setup goldmark
 [markup]
   defaultMarkdownHandler = "goldmark"
-  [markup.goldmark]
-    [markup.goldmark.extensions]
-      definitionList = true
-      footnote = true
-      linkify = true
-      strikethrough = true
-      table = true
-      taskList = true
-      typographer = true
-    [markup.goldmark.parser]
-      attribute = true
-      autoHeadingID = true
-      autoHeadingIDType = "github"
-  [markup.goldmark.renderer]
-      hardWraps = false
-      unsafe = false
-      xhtml = false
   [markup.highlight]
     codeFences = true
     guessSyntax = false
     hl_Lines = ""
     lineNoStart = 1
     lineNos = false
-  lineNumbersInTable = true
+    lineNumbersInTable = true
     noClasses = true
     style = "friendly"
     tabWidth = 4
-  [markup.tableOfContents]
-    endLevel = 3
-    ordered = false
-    startLevel = 2
+  [markup.goldmark.extensions.footnote]
+    backlinkHTML = "^"
+
+[security]
+  enableInlineShortcodes = true
