@@ -8,16 +8,16 @@
 	<title>{{ if .IsHome }}{{ .Site.Title }}{{else}}{{ .Title }}{{ end }}</title>
 
 	{{ $opts := dict
-		"transpiler" "libsass"
+		"transpiler" "dartsass"
 		"targetPath" "css/style.css"
 	}}
-	{{ with resources.Get "scss/_style.scss" | toCSS $opts | minify | fingerprint }}
+	{{ with resources.Get "scss/_style.scss" | css.Sass $opts | minify | fingerprint }}
 	<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
 	{{ end }}
 
 	<link rel="icon" href="{{ "img/favicon.ico" | relURL }}" type="image/x-icon">
 	<link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ .Site.Params.rss_path }}">
 	{{- if .Site.Params.bomb_ai -}}
-	<meta name="robots" content="noai, noimageai">
+	<meta name="robots" content="noai,noimageai">
 	{{- end -}}
 </head>
